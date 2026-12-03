@@ -29,8 +29,8 @@ export async function Footer() {
             207, Second Floor, Mansarovar Building, 90, Nehru Place, New Delhi, Delhi 110019
           </p>
           <p className="mt-4 text-sm text-ink-muted-2">
-            <a href={`mailto:${settings?.contact?.email || "sales@digibuggy.com"}`} className="hover:text-white">
-              {settings?.contact?.email || "sales@digibuggy.com"}
+            <a href={`mailto:${settings?.contact?.email || "sales@dgbindia.com"}`} className="hover:text-white">
+              {settings?.contact?.email || "sales@dgbindia.com"}
             </a>
           </p>
           <div className="mt-1 space-y-1 text-sm text-ink-muted-2">

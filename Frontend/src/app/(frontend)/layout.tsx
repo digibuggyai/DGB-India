@@ -4,6 +4,7 @@ import { Geist_Mono, Archivo, IBM_Plex_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { RouteProgress } from "@/components/ui/RouteProgress";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
@@ -25,25 +26,47 @@ const archivo = Archivo({
   weight: ["500", "600", "700"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "https://www.dgbindia.com";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = settings?.siteName || "DGB India Enterprise";
   const description =
     settings?.defaultSeo?.description ||
     "DGB India Enterprise designs, engineers and supports the compute, storage, networking and data-protection infrastructure behind demanding enterprise workloads.";
+  const siteName = settings?.siteName || "DGB India Enterprise";
   return {
     title: {
       default: title,
-      template: `%s — ${settings?.siteName || "DGB India Enterprise"}`,
+      template: `%s — ${siteName}`,
     },
     description,
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000"),
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical: "./" },
+    openGraph: {
+      type: "website",
+      siteName,
+      title,
+      description,
+      locale: "en_IN",
+      url: "./",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+    },
   };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSiteSettings();
-  const base = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:3000";
+  const base = SITE_URL;
 
   const orgJsonLd = {
     "@context": "https://schema.org",
@@ -73,6 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <WhatsAppButton />
         <Analytics />
       </body>
     </html>

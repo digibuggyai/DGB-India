@@ -15,7 +15,17 @@ export async function Header() {
         <div className="container-page flex h-9 items-center justify-between text-xs">
           <span>Infrastructure solutions for demanding workloads &middot; India</span>
           <span className="flex items-center gap-4">
-            <span>{settings?.contact?.email || "sales@dgbindia.com"}</span>
+            {settings?.contact?.phone ? (
+              <a href={`tel:${settings.contact.phone.replace(/[^+0-9]/g, "")}`} className="transition-colors hover:text-white">
+                {settings.contact.phone}
+              </a>
+            ) : null}
+            <a
+              href={`mailto:${settings?.contact?.email || "sales@dgbindia.com"}`}
+              className="transition-colors hover:text-white"
+            >
+              {settings?.contact?.email || "sales@dgbindia.com"}
+            </a>
             <span className="uppercase tracking-[0.16em] text-[#b06f79]">Enterprise support 24&times;7</span>
           </span>
         </div>

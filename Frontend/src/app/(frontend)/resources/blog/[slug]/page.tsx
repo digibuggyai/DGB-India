@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPostBySlug(slug);
   if (!post) return {};
   return {
-    title: post.seo?.title || post.title,
+    title: { absolute: post.seo?.title || post.title },
     description: post.seo?.description || post.excerpt || undefined,
     keywords: keywordsFor(post),
     openGraph: {

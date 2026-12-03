@@ -20,7 +20,7 @@ export async function generateMetadata({
   const cs = await getCaseStudyBySlug(slug);
   if (!cs) return {};
   return {
-    title: cs.seo?.title || cs.title,
+    title: { absolute: cs.seo?.title || cs.title },
     description: cs.seo?.description || cs.summary || undefined,
   };
 }
